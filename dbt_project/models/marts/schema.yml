@@ -1,0 +1,31 @@
+version: 2
+models:
+  - name: dim_customers
+    description: "SCD Type 2 customer dimension with hashed PII."
+    columns:
+      - name: customer_id
+        description: "Primary business key for customer."
+        tests: [not_null]
+      - name: email_hash
+        description: "SHA-256 salted hash of customer email."
+        tests: [not_null]
+      - name: is_current
+        description: "Boolean flag indicating active SCD2 record."
+
+  - name: fact_orders
+    description: "Order-level fact table enriched with current customer attributes."
+    columns:
+      - name: order_id
+        description: "Unique order identifier."
+        tests: [unique, not_null]
+      - name: customer_id
+        description: "Foreign key to dim_customers."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: net_revenue
+        description: "Recognized revenue (0 for returned/cancelled orders)."
+        tests: [not_null]

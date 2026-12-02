@@ -1,0 +1,13 @@
+name: 'retail_ai_elt'
+version: '1.0.0'
+config-version: 2
+profile: 'retail_ai_elt'
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+models:
+  retail_ai_elt:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
