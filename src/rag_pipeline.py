@@ -11,6 +11,7 @@ def build_and_evaluate_rag():
         SELECT product_name, category, COUNT(*) AS total_orders, SUM(net_revenue) AS revenue
         FROM fact_orders
         GROUP BY 1, 2
+        ORDER BY product_name
     """).df()
     con.close()
 
@@ -23,27 +24,29 @@ def build_and_evaluate_rag():
     collection = client.create_collection(name="retail_knowledge", embedding_function=ef)
 
     docs, metadatas, ids = [], [], []
+    product_id_map = {}
     for idx, row in df.iterrows():
+        slug = row["product_name"].lower().replace(" ", "_")
+        doc_id = f"prod_{slug}"
+        product_id_map[row["product_name"]] = doc_id
         text = (
             f"Product: {row['product_name']} | Category: {row['category']} | "
             f"Total Orders: {row['total_orders']} | Net Revenue: ${row['revenue']:.2f}."
         )
         docs.append(text)
         metadatas.append({"category": row["category"], "product": row["product_name"]})
-        ids.append(f"prod_{idx}")
+        ids.append(doc_id)
 
-    # Policy document
     docs.append("Return Policy: Electronics and Accessories can be returned within 14 days in original packaging. Furniture has a 30-day return window.")
     metadatas.append({"category": "Policy", "product": "General"})
     ids.append("policy_1")
 
     collection.add(documents=docs, metadatas=metadatas, ids=ids)
 
-    # Retrieval Evaluation Benchmark (Hit Rate @3)
     eval_queries = [
         {"query": "What is the return window for Furniture?", "expected_id": "policy_1"},
-        {"query": "How much net revenue did Ergonomic Chair generate?", "expected_id": "prod_3"},
-        {"query": "Show performance for Mechanical Keyboard", "expected_id": "prod_1"},
+        {"query": "How much net revenue did Ergonomic Chair generate?", "expected_id": product_id_map["Ergonomic Chair"]},
+        {"query": "Show performance for Mechanical Keyboard", "expected_id": product_id_map["Mechanical Keyboard"]},
     ]
 
     hits = 0
