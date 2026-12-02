@@ -1,0 +1,8 @@
+| Step | Module / Area | Prompt / Task Goal | AI Contribution | Human Review, Fixes & Verification |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | Spec & Repo (`SPEC.md`) | Define spec-first workflow and initial Git setup | Suggested project structure and specification sections | Reviewed and committed `SPEC.md` on `main` (`bf79009`) |
+| 2 | Ingestion & PII (`src/ingest.py`) | Validate CSV and JSON inputs with Pandera and hash/mask PII | Generated Pandera schema checks and SHA-256 PII hashing logic | Verified imports/types in PowerShell and committed ingestion code (`dde4419`) |
+| 3 | dbt ELT & Tests (`dbt_project/`) | Build staging views, SCD2 snapshot, marts, `schema.yml`, and revenue test | Generated staging/mart SQL, snapshot config, YAML tests, and singular test | Fixed dbt `relationships` `arguments` YAML nesting and staging-before-snapshot order (`9435664`) |
+| 4 | RAG Pipeline (`src/rag_pipeline.py`) | Index mart insights + policy doc in ChromaDB and measure Hit Rate @3 | Generated ChromaDB collection setup and retrieval evaluation loop | Ordered query deterministically with slugged IDs to achieve 100.0% Hit Rate @3 (`347ad79`, `a4cb92b`) |
+| 5 | Orchestration (`src/orchestrate.py`) | Add Prefect flow with retries, failure alert logging, and idempotency | Generated Prefect `@task` / `@flow` structure and failure hook | Verified retry/alert behavior and committed flow (`a10a2d6`) |
+| 6 | App, Tests & Closure (`src/app.py`, `tests/test_pipeline.py`, `.gitignore`) | Build reconciled Streamlit app, `pytest` suite, `.gitignore`, and docs | Generated Streamlit dashboard, `pytest` tests, `.gitignore` rules, and doc drafts | Verified `$368.49` reconciled revenue, untracked generated artifacts, passed `pytest -v` (`a4cb92b`), and pushed to Git |
