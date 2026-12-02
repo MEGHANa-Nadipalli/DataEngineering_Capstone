@@ -1,0 +1,29 @@
+[
+  {
+    "customer_id": "CUST-1",
+    "full_name": "Aarav Sharma",
+    "email": "aarav@example.com",
+    "phone": "9876543210",
+    "city": "Hyderabad",
+    "tier": "Gold",
+    "updated_at": "2026-11-25"
+  },
+  {
+    "customer_id": "CUST-2",
+    "full_name": "Priya Nair",
+    "email": "priya@example.com",
+    "phone": "9123456780",
+    "city": "Bengaluru",
+    "tier": "Silver",
+    "updated_at": "2026-11-26"
+  },
+  {
+    "customer_id": "CUST-3",
+    "full_name": "Rohan Verma",
+    "email": "rohan@example.com",
+    "phone": "9988776655",
+    "city": "Pune",
+    "tier": "Platinum",
+    "updated_at": "2026-11-28"
+  }
+]

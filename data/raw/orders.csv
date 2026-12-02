@@ -1,0 +1,5 @@
+order_id,customer_id,product_name,category,amount,order_date,status
+ORD-101,CUST-1,Wireless Mouse,Electronics,29.99,2026-11-25,COMPLETED
+ORD-102,CUST-2,Mechanical Keyboard,Electronics,89.5,2026-11-26,COMPLETED
+ORD-103,CUST-1,USB-C Hub,Accessories,45.0,2026-11-27,RETURNED
+ORD-104,CUST-3,Ergonomic Chair,Furniture,249.0,2026-11-28,COMPLETED
